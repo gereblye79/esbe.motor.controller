@@ -1,0 +1,76 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "PlatformIO Build",
+			"type": "shell",
+			"command": "platformio",
+			"args": [
+				"run",
+				"--environment",
+				"esp8266dev"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "PlatformIO Clean Build",
+			"type": "shell",
+			"command": "platformio",
+			"args": [
+				"run",
+				"--target",
+				"clean",
+				"--environment",
+				"esp8266dev",
+				"&&",
+				"platformio",
+				"run",
+				"--environment",
+				"esp8266dev"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build ESP32-C6",
+			"type": "shell",
+			"command": "platformio",
+			"args": [
+				"run",
+				"--environment",
+				"esp32c6"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "PlatformIO Upload",
+			"type": "shell",
+			"command": "platformio",
+			"args": [
+				"run",
+				"--environment",
+				"esp8266dev",
+				"--target",
+				"upload"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "PlatformIO OTA Upload",
+			"type": "shell",
+			"command": "platformio",
+			"args": [
+				"run",
+				"--environment",
+				"esp8266dev-ota",
+				"--target",
+				"upload"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
